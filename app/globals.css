@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   DESIGN TOKENS
+   Palette: near-black canvas, warm porcelain text, a single amber-gold
+   accent, and a quiet three-colour gradient (green/red/gold) nodded to the
+   Cameroonian flag — used once, as the ambient hero glow, nowhere else.
+   Type: "Space Grotesk" for display (geometric, confident, un-generic),
+   "Inter" for body/UI. Both loaded as variable fonts in layout.tsx.
+============================================================================ */
+:root {
+  --color-canvas: #08090a;
+  --color-canvas-raised: #0f1113;
+  --color-porcelain: #f4f3ef;
+  --color-porcelain-dim: #a6a6a2;
+  --color-line: rgba(244, 243, 239, 0.1);
+  --color-accent: #e0a84d;
+  --color-accent-soft: rgba(224, 168, 77, 0.14);
+  --color-flag-green: #1b8a4a;
+  --color-flag-red: #c8392b;
+  --color-flag-gold: #e0a84d;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
+    "Segoe UI", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Segoe UI", Roboto, Arial, sans-serif;
+
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-canvas-raised: var(--color-canvas-raised);
+  --color-porcelain: var(--color-porcelain);
+  --color-porcelain-dim: var(--color-porcelain-dim);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-porcelain);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #08090a;
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus, Apple-style focus ring */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Glass surface used for nav + cards */
+.glass {
+  background: rgba(244, 243, 239, 0.04);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+/* Ambient hero glow — the one place the flag palette appears */
+.hero-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 120%;
+  background:
+    radial-gradient(45% 55% at 20% 20%, color-mix(in srgb, var(--color-flag-green) 26%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 85% 10%, color-mix(in srgb, var(--color-flag-gold) 22%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 55% 55%, color-mix(in srgb, var(--color-flag-red) 16%, transparent), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-pad {
+  padding-left: clamp(1.25rem, 5vw, 6rem);
+  padding-right: clamp(1.25rem, 5vw, 6rem);
+}
+
+/* Pulsing ring for the WhatsApp CTA */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.pulse {
+  animation: pulse-ring 2.6s var(--ease-apple) infinite;
+}
+
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  animation: float-up 0.8s var(--ease-apple) both;
+}
